@@ -16,21 +16,21 @@ export default function Experience() {
       />
 
       <ol className="exp-timeline relative md:ml-[9rem]">
-        {/* The rail, and an amber fill that grows as you scroll through the section */}
+        {/* The rail, and an accent fill that grows as you scroll through the section */}
         <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-line" />
-        <span aria-hidden className="exp-fill absolute top-2 bottom-2 left-[7px] w-px bg-amber" />
+        <span aria-hidden className="exp-fill absolute top-2 bottom-2 left-[7px] w-px bg-accent" />
 
         {roles.map((r, idx) => (
           <li key={r.title} className="reveal relative pb-16 pl-10 last:pb-0">
             <span
               aria-hidden
               className={`absolute top-2 left-0 h-[15px] w-[15px] rounded-full border-2 ${
-                idx === 0 ? "border-amber bg-ink shadow-[0_0_0_6px_rgba(255,165,61,0.12)]" : "border-line-strong bg-ink"
+                idx === 0 ? "border-accent bg-ink shadow-[0_0_0_6px_rgba(118,185,0,0.12)]" : "border-line-strong bg-ink"
               }`}
             />
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h3 className="text-2xl font-bold md:text-3xl">{r.title}</h3>
-              <p className="font-mono text-sm text-amber">{r.dates}</p>
+              <p className="font-mono text-sm text-accent">{r.dates}</p>
             </div>
             <p className="mt-1 text-muted">
               {r.company} · {r.location}
@@ -44,7 +44,7 @@ export default function Experience() {
                   <ul className="space-y-3">
                     {g.bullets.map((b) => (
                       <li key={b} className="flex gap-3 leading-relaxed text-paper/85">
-                        <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-amber" />
+                        <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
                         <span>{b}</span>
                       </li>
                     ))}

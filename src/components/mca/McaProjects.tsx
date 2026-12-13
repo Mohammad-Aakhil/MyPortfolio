@@ -11,7 +11,7 @@ function Body({ p }: { p: McaProject }) {
         <h3 id={`${p.id}-title`} className="text-2xl font-bold md:text-3xl">
           {p.name}
         </h3>
-        {p.badge && <span className="chip text-amber">{p.badge}</span>}
+        {p.badge && <span className="chip text-accent">{p.badge}</span>}
       </div>
 
       <dl className="mt-5 space-y-5">
@@ -25,7 +25,7 @@ function Body({ p }: { p: McaProject }) {
             <ul className="space-y-2.5">
               {p.built.map((b) => (
                 <li key={b} className="flex gap-3 leading-relaxed text-paper/85">
-                  <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-amber" />
+                  <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -39,7 +39,7 @@ function Body({ p }: { p: McaProject }) {
               <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {p.results.map((r) => (
                   <li key={r.label} className="rounded-xl border border-line bg-ink px-3 py-2.5">
-                    <span className="block font-mono text-lg font-medium text-amber">{r.value}</span>
+                    <span className="block font-mono text-lg font-medium text-accent">{r.value}</span>
                     <span className="mt-0.5 block text-xs leading-snug text-muted">{r.label}</span>
                   </li>
                 ))}
@@ -117,7 +117,7 @@ export default function McaProjects() {
               href={contact.githubRepos}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-muted hover:text-amber"
+              className="inline-flex items-center gap-1.5 text-muted hover:text-accent"
             >
               More on GitHub <ArrowUpRight className="h-4 w-4" />
               <span className="sr-only">(opens in a new tab)</span>

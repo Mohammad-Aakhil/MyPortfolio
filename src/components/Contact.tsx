@@ -18,7 +18,7 @@ export default function Contact() {
     >
       <div
         aria-hidden
-        className="absolute bottom-[-30%] left-1/2 -z-10 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-amber/10 blur-[140px]"
+        className="absolute bottom-[-30%] left-1/2 -z-10 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[140px]"
       />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader index="06" eyebrow="Contact" id="contact-title" title="Let's talk." />
@@ -28,7 +28,7 @@ export default function Contact() {
             {/* Sized to the column (cqi), so the address always fits on one line next to its card. */}
             <a
               href={`mailto:${contact.email}`}
-              className="group inline-flex max-w-full items-center gap-[0.3em] font-display text-[clamp(1rem,5.4cqi,2.9rem)] leading-tight font-bold whitespace-nowrap hover:text-amber"
+              className="group inline-flex max-w-full items-center gap-[0.3em] font-display text-[clamp(1rem,5.4cqi,2.9rem)] leading-tight font-bold whitespace-nowrap hover:text-accent"
             >
               {contact.email}
               <ArrowUpRight className="h-[0.8em] w-[0.8em] shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -56,14 +56,14 @@ export default function Contact() {
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group flex items-center gap-4 px-5 py-5 transition-colors hover:bg-surface md:px-6"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line-strong text-amber">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line-strong text-accent">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
                     <span className="label block">{label}</span>
-                    <span className="mt-0.5 block truncate text-paper group-hover:text-amber">{value}</span>
+                    <span className="mt-0.5 block truncate text-paper group-hover:text-accent">{value}</span>
                   </span>
-                  <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-faint transition-colors group-hover:text-amber" />
+                  <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-faint transition-colors group-hover:text-accent" />
                   {external && <span className="sr-only">(opens in a new tab)</span>}
                 </a>
               </li>

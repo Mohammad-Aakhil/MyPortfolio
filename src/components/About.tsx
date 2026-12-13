@@ -44,7 +44,7 @@ export default function About() {
             {principles.map((p, i) => (
               <div key={p.title} className="reveal rounded-2xl border border-line bg-ink-2 p-5">
                 <p className="label">
-                  <span className="text-amber">0{i + 1}</span> · principle
+                  <span className="text-accent">0{i + 1}</span> · principle
                 </p>
                 <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-muted">{p.body}</p>
@@ -63,7 +63,7 @@ export default function About() {
                       {e.school} · {e.dates}
                     </p>
                   </div>
-                  <p className="shrink-0 font-mono text-sm text-amber">{e.grade}</p>
+                  <p className="shrink-0 font-mono text-sm text-accent">{e.grade}</p>
                 </li>
               ))}
             </ul>

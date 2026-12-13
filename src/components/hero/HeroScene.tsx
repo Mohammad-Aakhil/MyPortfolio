@@ -6,8 +6,8 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { buildPipeline, edgePoint, STAGES } from "@/lib/pipeline";
 
-const C_AMBER = new THREE.Color("#ffa53d");
-const C_MINT = new THREE.Color("#86e3b8");
+const C_ACCENT = new THREE.Color("#76b900");
+const C_SKY = new THREE.Color("#7cc4ff");
 const C_PAPER = new THREE.Color("#eeebe1");
 const C_CORAL = new THREE.Color("#ff7a66");
 const C_LINE = new THREE.Color("#eeebe1");
@@ -101,14 +101,14 @@ function Pipeline() {
       dummy.scale.setScalar(scale);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
-      mesh.setColorAt(i, kind === "data" ? C_AMBER : kind === "model" ? C_MINT : C_PAPER);
+      mesh.setColorAt(i, kind === "data" ? C_ACCENT : kind === "model" ? C_SKY : C_PAPER);
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
 
     const pm = particleMesh.current;
     if (pm) {
-      for (let i = 0; i < PARTICLES; i++) pm.setColorAt(i, C_AMBER);
+      for (let i = 0; i < PARTICLES; i++) pm.setColorAt(i, C_ACCENT);
       if (pm.instanceColor) pm.instanceColor.needsUpdate = true;
     }
   }, [nodes, edges.length, byStage, outgoing]);
@@ -127,7 +127,7 @@ function Pipeline() {
     g.rotation.z = Math.sin(state.clock.elapsedTime * 0.12) * 0.025;
 
     for (let i = 0; i < PARTICLES; i++) {
-      let color = C_AMBER;
+      let color = C_ACCENT;
       let scale = 1;
 
       if (sim.falling[i]) {
@@ -163,7 +163,7 @@ function Pipeline() {
           edgePoint(nodes, edge, Math.min(sim.t[i], 1), tmp);
           dummy.position.set(tmp[0], tmp[1], tmp[2]);
           const fromStage = nodes[edge.a].stage;
-          color = fromStage >= GATE_STAGE ? C_PAPER : fromStage >= MODEL_STAGE ? C_MINT : C_AMBER;
+          color = fromStage >= GATE_STAGE ? C_PAPER : fromStage >= MODEL_STAGE ? C_SKY : C_ACCENT;
         } else {
           const k = i * 3;
           dummy.position.set(sim.fallPos[k], sim.fallPos[k + 1], sim.fallPos[k + 2]);
@@ -196,7 +196,7 @@ function Pipeline() {
       {gates.map((n) => (
         <mesh key={n.id} position={[n.x, n.y, n.z]}>
           <torusGeometry args={[0.28, 0.008, 6, 48]} />
-          <meshBasicMaterial color={C_AMBER} transparent opacity={0.6} toneMapped={false} />
+          <meshBasicMaterial color={C_ACCENT} transparent opacity={0.6} toneMapped={false} />
         </mesh>
       ))}
 

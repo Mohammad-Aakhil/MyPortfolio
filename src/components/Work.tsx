@@ -5,7 +5,7 @@ import { ArrowUpRight } from "./ui/Icons";
 function Step({ n, label }: { n: string; label: string }) {
   return (
     <p className="label mb-3 flex items-center gap-2">
-      <span className="grid h-5 w-5 place-items-center rounded-full border border-line-strong text-[0.6rem] text-amber">
+      <span className="grid h-5 w-5 place-items-center rounded-full border border-line-strong text-[0.6rem] text-accent">
         {n}
       </span>
       {label}
@@ -22,7 +22,7 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-amber/0 blur-3xl transition-colors duration-500 group-hover:bg-amber/10"
+        className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent/0 blur-3xl transition-colors duration-500 group-hover:bg-accent/10"
       />
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-6 pt-6 pb-5 md:px-8">
         <div className="flex items-start gap-5">
@@ -37,8 +37,8 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
           </div>
         </div>
         {item.status && (
-          <p className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-3 py-1 font-mono text-xs text-mint">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-mint" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-sky/40 bg-sky/10 px-3 py-1 font-mono text-xs text-sky">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sky" />
             {item.status}
           </p>
         )}
@@ -55,7 +55,7 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
           <ul className="space-y-3">
             {item.built.map((b) => (
               <li key={b} className="flex gap-3 leading-relaxed text-paper/85">
-                <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-amber" />
+                <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
                 <span>{b}</span>
               </li>
             ))}
@@ -68,7 +68,7 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
             {item.results.map((m) => (
               <li key={m.value + m.label} className="rounded-xl border border-line bg-ink px-4 py-3">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xl font-medium text-amber md:text-2xl">{m.value}</span>
+                  <span className="font-mono text-xl font-medium text-accent md:text-2xl">{m.value}</span>
                   {m.note && <span className="tag-dev">{m.note}</span>}
                 </span>
                 <span className="mt-1 block text-sm leading-snug text-muted">{m.label}</span>
@@ -92,7 +92,7 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
             href={item.link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-amber hover:underline"
+            className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
           >
             {item.link.label}
             <ArrowUpRight className="h-4 w-4" />

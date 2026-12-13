@@ -24,7 +24,7 @@ export default async function OgImage() {
       left: 700 + (n.x + 6) * 38,
       top: 315 - n.y * 52,
       r: kind === "model" ? 18 : kind === "out" ? 15 : 11,
-      color: kind === "data" ? "#ffa53d" : kind === "model" ? "#86e3b8" : "#eeebe1",
+      color: kind === "data" ? "#76b900" : kind === "model" ? "#7cc4ff" : "#eeebe1",
     };
   });
 
@@ -63,7 +63,7 @@ export default async function OgImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontFamily: "Bricolage", fontSize: 92, lineHeight: 1, letterSpacing: -2 }}>{profile.name}</div>
-            <div style={{ fontFamily: "Bricolage", fontSize: 46, color: "#ffa53d", marginTop: 14 }}>
+            <div style={{ fontFamily: "Bricolage", fontSize: 46, color: "#76b900", marginTop: 14 }}>
               {profile.headline}
             </div>
             <div style={{ fontSize: 28, color: "#aaa694", marginTop: 26, lineHeight: 1.35 }}>{profile.tagline}</div>

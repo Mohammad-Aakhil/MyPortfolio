@@ -93,7 +93,7 @@ export default function SkillsOrbit({ categories }: { categories: CategoryView[]
               onKeyDown={onTabKey}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 i === cat
-                  ? "border-amber bg-amber text-ink"
+                  ? "border-accent bg-accent text-ink"
                   : "border-line-strong text-muted hover:border-paper/40 hover:text-paper"
               }`}
             >
@@ -115,7 +115,7 @@ export default function SkillsOrbit({ categories }: { categories: CategoryView[]
           <div className="orbit relative mx-auto aspect-square w-full max-w-[460px] overflow-clip">
             <div aria-hidden className="absolute inset-[9%] rounded-full border border-line" />
             <div aria-hidden className="absolute inset-[24%] rounded-full border border-dashed border-line" />
-            <div aria-hidden className="absolute inset-[38%] rounded-full bg-amber/5 blur-2xl" />
+            <div aria-hidden className="absolute inset-[38%] rounded-full bg-accent/5 blur-2xl" />
 
             <div className="absolute inset-0 grid place-items-center text-center">
               <div>
@@ -149,7 +149,7 @@ export default function SkillsOrbit({ categories }: { categories: CategoryView[]
                         aria-label={s.name}
                         className={`grid h-14 w-14 place-items-center rounded-2xl border bg-ink-2 transition-[border-color,color,box-shadow] duration-200 sm:h-16 sm:w-16 ${
                           active
-                            ? "border-amber text-paper shadow-[0_0_0_6px_rgba(255,165,61,0.12)]"
+                            ? "border-accent text-paper shadow-[0_0_0_6px_rgba(118,185,0,0.12)]"
                             : "border-line-strong text-paper/70 hover:text-paper"
                         }`}
                       >
@@ -185,7 +185,7 @@ export default function SkillsOrbit({ categories }: { categories: CategoryView[]
                 <ul className="mt-6 space-y-3">
                   {skill.used.map((u) => (
                     <li key={u} className="flex gap-3 leading-relaxed text-paper/85">
-                      <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-amber" />
+                      <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
                       <span>{u}</span>
                     </li>
                   ))}
@@ -201,7 +201,7 @@ export default function SkillsOrbit({ categories }: { categories: CategoryView[]
                     onClick={() => setSel(i)}
                     aria-pressed={s.name === skill.name}
                     className={`chip cursor-pointer transition-colors ${
-                      s.name === skill.name ? "border-amber text-amber" : "hover:border-paper/40"
+                      s.name === skill.name ? "border-accent text-accent" : "hover:border-paper/40"
                     }`}
                   >
                     {s.name}

@@ -41,7 +41,7 @@ export default function ShotGallery({ shots, name, sizes }: { shots: Shot[]; nam
               aria-pressed={i === active}
               aria-label={`Show screenshot ${i + 1}: ${s.alt}`}
               className={`relative h-14 w-20 overflow-hidden rounded-lg border bg-white transition-all ${
-                i === active ? "border-amber ring-2 ring-amber/30" : "border-line opacity-60 hover:opacity-100"
+                i === active ? "border-accent ring-2 ring-accent/30" : "border-line opacity-60 hover:opacity-100"
               }`}
             >
               <Image src={s.src} alt="" fill sizes="80px" className="object-cover object-top" loading="lazy" />

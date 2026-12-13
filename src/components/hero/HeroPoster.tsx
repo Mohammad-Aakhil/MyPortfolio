@@ -1,8 +1,8 @@
 import { buildPipeline, STAGES } from "@/lib/pipeline";
 
 const COLORS = {
-  data: "var(--color-amber)",
-  model: "var(--color-mint)",
+  data: "var(--color-accent)",
+  model: "var(--color-sky)",
   gate: "var(--color-paper)",
   out: "var(--color-paper)",
 } as const;
@@ -36,7 +36,7 @@ export default function HeroPoster({ className = "" }: { className?: string }) {
               <path
                 d={d}
                 className="pipe-flow"
-                stroke={kind === "data" ? "var(--color-amber)" : "var(--color-mint)"}
+                stroke={kind === "data" ? "var(--color-accent)" : "var(--color-sky)"}
                 strokeOpacity={0.75}
                 strokeWidth={0.035}
                 strokeDasharray="0.12 3.2"
@@ -58,7 +58,7 @@ export default function HeroPoster({ className = "" }: { className?: string }) {
                   cy={py(n.y, n.z)}
                   r={0.26}
                   fill="none"
-                  stroke="var(--color-amber)"
+                  stroke="var(--color-accent)"
                   strokeOpacity={0.55}
                   strokeWidth={0.02}
                   strokeDasharray="0.06 0.06"

@@ -5,9 +5,9 @@ import HeroVisual from "./HeroVisual";
 import { ArrowDown, Download } from "../ui/Icons";
 
 const legendColor: Record<string, string> = {
-  data: "bg-amber",
-  model: "bg-mint",
-  gate: "bg-paper ring-1 ring-amber",
+  data: "bg-accent",
+  model: "bg-sky",
+  gate: "bg-paper ring-1 ring-accent",
   out: "bg-paper",
 };
 
@@ -21,13 +21,13 @@ export default function Hero() {
       <div aria-hidden className="blueprint absolute inset-0 -z-10" />
       <div
         aria-hidden
-        className="absolute -top-40 right-[-10%] -z-10 h-[38rem] w-[38rem] rounded-full bg-amber/10 blur-[120px]"
+        className="absolute -top-40 right-[-10%] -z-10 h-[38rem] w-[38rem] rounded-full bg-accent/10 blur-[120px]"
       />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-6">
         <div className="relative z-10">
           <p className="rise label flex items-center gap-2" style={{ ["--i" as string]: 0 }}>
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-mint" aria-hidden />
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-sky" aria-hidden />
             {profile.currentRole} at {profile.company} · {profile.location.split(",")[0]}
           </p>
 
@@ -39,7 +39,7 @@ export default function Hero() {
             {profile.name}
           </h1>
           <p
-            className="rise mt-3 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] font-semibold text-amber"
+            className="rise mt-3 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] font-semibold text-accent"
             style={{ ["--i" as string]: 2 }}
           >
             {profile.headline}

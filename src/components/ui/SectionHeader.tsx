@@ -14,7 +14,7 @@ export default function SectionHeader({
   return (
     <div className="reveal mb-12 grid grid-cols-1 gap-4 md:mb-16 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-x-4">
       <p className="label flex items-baseline gap-3 pt-2">
-        <span className="text-amber">{index}</span>
+        <span className="text-accent">{index}</span>
         <span>{eyebrow}</span>
       </p>
       <div>

@@ -44,7 +44,7 @@ export default function Nav() {
     >
       <a
         href="#main"
-        className="sr-only-focusable absolute top-2 left-2 z-50 rounded-md bg-amber px-3 py-2 font-semibold text-ink"
+        className="sr-only-focusable absolute top-2 left-2 z-50 rounded-md bg-accent px-3 py-2 font-semibold text-ink"
       >
         Skip to content
       </a>
@@ -52,7 +52,7 @@ export default function Nav() {
         <a href="#top" className="group flex items-center gap-3">
           <span
             aria-hidden
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line-strong font-display text-sm font-bold text-amber transition-colors group-hover:border-amber"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line-strong font-display text-sm font-bold text-accent transition-colors group-hover:border-accent"
           >
             MA
           </span>
@@ -81,7 +81,7 @@ export default function Nav() {
                   key={r.href}
                   href={r.href}
                   download
-                  className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2 hover:text-amber"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2 hover:text-accent"
                 >
                   <Download className="h-4 w-4" /> {r.label}
                 </a>
@@ -102,7 +102,7 @@ export default function Nav() {
                   <a
                     href={n.href}
                     onClick={closeMenu}
-                    className="block rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2 hover:text-amber"
+                    className="block rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2 hover:text-accent"
                   >
                     {n.label}
                   </a>
