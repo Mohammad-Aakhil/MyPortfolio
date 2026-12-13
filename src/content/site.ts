@@ -1,7 +1,7 @@
 // Single source for identity, contact and SEO copy.
 // Facts come from Job-Hunt/masters/*.json; do not add claims here that are not there.
 
-export const SITE_URL = "https://my-portfolio-kappa-vert-85.vercel.app";
+export const SITE_URL = "https://mohammadaakhil.vercel.app";
 
 export const profile = {
   name: "Mohammad Aakhil",
