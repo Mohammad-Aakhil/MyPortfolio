@@ -1,100 +1,72 @@
-import { Briefcase, GraduationCap, Sparkles } from 'lucide-react';
+import { education } from "@/content/experience";
+import SectionHeader from "./ui/SectionHeader";
+
+const principles = [
+  {
+    title: "Root cause before fix",
+    body: "Vague reports like “jobs are going missing” end with evidence, a fix and a test, such as tracing 6,128 fetched jobs that were never stored.",
+  },
+  {
+    title: "Rules first, model second",
+    body: "Code owns the decisions a model must not make: eligibility, filters, known form fields. The LLM handles what's left, and its output is validated.",
+  },
+  {
+    title: "Measure, then ship",
+    body: "Prompt and model changes are checked on labelled data first, and the trade-offs are stated, not hidden.",
+  },
+];
 
 export default function About() {
   return (
-    <section className="py-24 bg-slate-800 relative overflow-hidden">
-      <div className="absolute inset-0 bg-circuit-pattern opacity-5"></div>
+    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+      <SectionHeader index="01" eyebrow="About" id="about-title" title="Backend first, with AI where it earns its place." />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-white mb-4">
-              About Me
-            </h2>
-            <div className="h-1 w-24 bg-gradient-to-r from-cyan-400 to-emerald-400 mx-auto"></div>
+      <div className="md:ml-[9rem]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="reveal space-y-5 text-lg leading-relaxed text-paper/90">
+            <p>
+              I&apos;m a Full Stack Developer at IgniteLegends, an early-stage SaaS startup in Hyderabad. Most of my work
+              is backend on <strong className="text-paper">JAOS</strong>, a job search and application platform:
+              ingestion from third-party APIs, search and ranking, auth and service boundaries on AWS, and the LLM
+              features built on AWS Bedrock.
+            </p>
+            <p>
+              I also built the JAOS Chrome extension, which fills job applications on 12 applicant-tracking systems,
+              and I&apos;m leading the V1 build of an internal desktop app in Rust and Tauri.
+            </p>
+            <p className="text-muted">
+              I use Claude Code, Codex and MCP as an engineering multiplier: I&apos;ve written an MCP server and Claude
+              Code skills for my team&apos;s daily workflows, and I benchmark models before choosing one.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="group">
-                <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 hover:border-cyan-500/50 transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl transform group-hover:rotate-12 transition-transform duration-500">
-                      <Sparkles className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white mb-2">Passion for Innovation</h3>
-                      <p className="text-slate-300 leading-relaxed">
-                        Driven by the excitement of building intelligent systems that solve real-world problems. I thrive on learning new technologies and pushing boundaries.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+          <div className="space-y-4">
+            {principles.map((p, i) => (
+              <div key={p.title} className="reveal rounded-2xl border border-line bg-ink-2 p-5">
+                <p className="label">
+                  <span className="text-amber">0{i + 1}</span> · principle
+                </p>
+                <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-muted">{p.body}</p>
               </div>
+            ))}
+          </div>
 
-              <div className="group">
-                <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 hover:border-emerald-500/50 transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl transform group-hover:rotate-12 transition-transform duration-500">
-                      <Briefcase className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white mb-2">Full Stack Expertise</h3>
-                      <p className="text-slate-300 leading-relaxed">
-                        Experienced in architecting and deploying scalable applications from database design to user interface, with a focus on performance and user experience.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="group">
-                <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 hover:border-orange-500/50 transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl transform group-hover:rotate-12 transition-transform duration-500">
-                      <GraduationCap className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white mb-2">Continuous Learner</h3>
-                      <p className="text-slate-300 leading-relaxed">
-                        Constantly exploring emerging technologies, especially in AI/ML and modern web frameworks. Believe in writing clean, testable, and maintainable code.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 rounded-3xl p-8 backdrop-blur-sm border border-slate-700">
-                <div className="space-y-6">
-                  <div className="transform hover:scale-105 transition-transform duration-300">
-                    <h3 className="text-cyan-300 font-semibold mb-2">What I Do</h3>
-                    <p className="text-slate-300 leading-relaxed">
-                      I specialize in building robust backend systems with Python frameworks like Django and FastAPI, creating responsive React applications, and integrating cutting-edge AI capabilities into modern applications.
+          <div className="reveal lg:col-span-2">
+            <p className="label mb-4">Education</p>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {education.map((e) => (
+                <li key={e.degree} className="flex items-start justify-between gap-4 rounded-2xl border border-line p-5">
+                  <div>
+                    <p className="font-display text-lg font-semibold">{e.degree}</p>
+                    <p className="mt-1 text-sm text-muted">
+                      {e.school} · {e.dates}
                     </p>
                   </div>
-
-                  <div className="h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent"></div>
-
-                  <div className="transform hover:scale-105 transition-transform duration-300">
-                    <h3 className="text-emerald-300 font-semibold mb-2">My Approach</h3>
-                    <p className="text-slate-300 leading-relaxed">
-                      I believe in writing efficient, scalable code backed by comprehensive testing. Every project is an opportunity to create something exceptional that delivers real value.
-                    </p>
-                  </div>
-
-                  <div className="h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent"></div>
-
-                  <div className="transform hover:scale-105 transition-transform duration-300">
-                    <h3 className="text-orange-300 font-semibold mb-2">Beyond Code</h3>
-                    <p className="text-slate-300 leading-relaxed">
-                      When I'm not coding, I'm exploring new AI models, contributing to open source, or diving deep into algorithm optimization challenges.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  <p className="shrink-0 font-mono text-sm text-amber">{e.grade}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

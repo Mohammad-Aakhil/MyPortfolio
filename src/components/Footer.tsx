@@ -1,17 +1,16 @@
-import { Heart } from 'lucide-react';
+import { profile } from "@/content/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 py-8">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-slate-400 text-sm flex items-center gap-2">
-            Designed & Built with <Heart className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" /> by Mohammad Aakhil
-          </p>
-          <p className="text-slate-500 text-sm">
-            © {new Date().getFullYear()} All rights reserved.
-          </p>
-        </div>
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:px-8">
+        <p>
+          © {new Date().getFullYear()} {profile.name} · {profile.location}
+        </p>
+        <p className="font-mono text-xs">Next.js · react-three-fiber · Tailwind</p>
+        <a href="#top" className="link-underline hover:text-paper">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

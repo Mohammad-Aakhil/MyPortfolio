@@ -1,111 +1,73 @@
-import { Mail, MapPin, Send } from 'lucide-react';
+import { contact, profile, resumes } from "@/content/site";
+import SectionHeader from "./ui/SectionHeader";
+import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Phone } from "./ui/Icons";
+
+const rows = [
+  { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, external: false },
+  { icon: Phone, label: "Phone", value: contact.phoneDisplay, href: contact.phoneHref, external: false },
+  { icon: Linkedin, label: "LinkedIn", value: contact.linkedinLabel, href: contact.linkedin, external: true },
+  { icon: Github, label: "GitHub", value: contact.githubLabel, href: contact.github, external: true },
+];
 
 export default function Contact() {
   return (
-    <section className="py-24 bg-slate-900 relative overflow-hidden">
-      <div className="absolute inset-0">
-        <div className="absolute w-96 h-96 top-0 right-0 bg-cyan-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute w-96 h-96 bottom-0 left-0 bg-emerald-500/10 rounded-full blur-3xl"></div>
-      </div>
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative overflow-hidden border-t border-line py-24 md:py-32"
+    >
+      <div
+        aria-hidden
+        className="absolute bottom-[-30%] left-1/2 -z-10 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-amber/10 blur-[140px]"
+      />
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeader index="06" eyebrow="Contact" id="contact-title" title="Let's talk." />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-white mb-4">
-              Let's Connect
-            </h2>
-            <div className="h-1 w-24 bg-gradient-to-r from-cyan-400 to-emerald-400 mx-auto mb-6"></div>
-            <p className="text-slate-300 text-lg">
-              Have a project in mind or want to collaborate? I'd love to hear from you!
+        <div className="grid grid-cols-1 gap-12 md:ml-[9rem] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div className="reveal">
+            <a
+              href={`mailto:${contact.email}`}
+              className="group inline-flex flex-wrap items-center gap-3 font-display text-[clamp(1.15rem,5.4vw,2.9rem)] font-bold break-words hover:text-amber"
+            >
+              {contact.email}
+              <ArrowUpRight className="h-7 w-7 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </a>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
+              Hiring for backend or applied-AI work? Email is the fastest way to reach me. Both resumes are below.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {resumes.map((r, i) => (
+                <a key={r.href} href={r.href} download className={`btn ${i === 0 ? "btn-primary" : "btn-ghost"}`}>
+                  <Download className="h-4 w-4" /> {r.label}
+                </a>
+              ))}
+            </div>
+            <p className="mt-8 flex items-center gap-2 text-muted">
+              <MapPin className="h-4 w-4" /> {profile.location}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-6">
-              <div className="group bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 hover:border-cyan-500/50 transition-all duration-500 hover:scale-105">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl transform group-hover:rotate-12 transition-transform duration-500">
-                    <Mail className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white mb-2">Email</h3>
-                    <a href="mailto:aakhilmohammad65.@gmail.com" className="text-cyan-300 hover:text-cyan-200 transition-colors">
-                      aakhilmohammad65.@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="group bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 hover:border-emerald-500/50 transition-all duration-500 hover:scale-105">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl transform group-hover:rotate-12 transition-transform duration-500">
-                    <MapPin className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white mb-2">Location</h3>
-                    <p className="text-slate-300">
-                      Gudivada, India
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-cyan-500/10 to-emerald-500/10 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
-                <h3 className="text-xl font-bold text-white mb-4">Quick Response</h3>
-                <p className="text-slate-300 leading-relaxed">
-                  I typically respond within 24-48 hours. Whether it's a project inquiry, collaboration opportunity, or just a chat about tech, feel free to reach out!
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
-              <form className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors duration-300"
-                    placeholder="John Doe"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors duration-300"
-                    placeholder="john@example.com"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors duration-300 resize-none"
-                    placeholder="Tell me about your project..."
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-semibold rounded-lg hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50"
+          <ul className="reveal divide-y divide-line rounded-3xl border border-line bg-ink-2">
+            {rows.map(({ icon: Icon, label, value, href, external }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-4 px-5 py-5 transition-colors hover:bg-surface md:px-6"
                 >
-                  <Send className="w-5 h-5" />
-                  Send Message
-                </button>
-              </form>
-            </div>
-          </div>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line-strong text-amber">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="label block">{label}</span>
+                    <span className="mt-0.5 block truncate text-paper group-hover:text-amber">{value}</span>
+                  </span>
+                  <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-faint transition-colors group-hover:text-amber" />
+                  {external && <span className="sr-only">(opens in a new tab)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
