@@ -24,13 +24,14 @@ export default function Contact() {
         <SectionHeader index="06" eyebrow="Contact" id="contact-title" title="Let's talk." />
 
         <div className="grid grid-cols-1 gap-12 md:ml-[9rem] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <div className="reveal">
+          <div className="reveal @container min-w-0">
+            {/* Sized to the column (cqi), so the address always fits on one line next to its card. */}
             <a
               href={`mailto:${contact.email}`}
-              className="group inline-flex flex-wrap items-center gap-3 font-display text-[clamp(1.15rem,5.4vw,2.9rem)] font-bold break-words hover:text-amber"
+              className="group inline-flex max-w-full items-center gap-[0.3em] font-display text-[clamp(1rem,5.4cqi,2.9rem)] leading-tight font-bold whitespace-nowrap hover:text-amber"
             >
               {contact.email}
-              <ArrowUpRight className="h-7 w-7 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <ArrowUpRight className="h-[0.8em] w-[0.8em] shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </a>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
               Hiring for backend or applied-AI work? Email is the fastest way to reach me. Both resumes are below.
